@@ -18,3 +18,5 @@
 
 ## **Other Links**
 * **[Discord](https://www.discord.gg/starcore)**
+* **[Heart Module](https://steamcommunity.com/sharedfiles/filedetails/?id=3130655435)**
+* **[Demo Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3150291260)**
