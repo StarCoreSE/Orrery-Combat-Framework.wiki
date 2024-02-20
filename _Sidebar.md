@@ -2,11 +2,9 @@
 * **[[Home]]**
 * **[[FAQ]]**
 
-## **Modules**
+## **Module Info**
 * **[[Heart Module]]**
-
-## **Other Links**
-* **[Discord](https://www.discord.gg/starcore)**
+* **[[Modular Blocks Module]]**
 
 ## **Modding**
 * **[[Quick Overview]]**
@@ -15,3 +13,5 @@
 ## **Contributing**
 * **[[Contribution Guide]]**
 
+## **Other Links**
+* **[Discord](https://www.discord.gg/starcore)**
