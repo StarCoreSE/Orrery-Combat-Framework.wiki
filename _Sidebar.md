@@ -11,8 +11,9 @@
 * **[Discord](https://www.discord.gg/starcore)**
 
 ## **Modding**
-* **[[Contribution Guide]]**
 * **[[Environment Setup]]**
 * **[[Blender/SEUT Setup]]**
 
+## **Contributing**
+* **[[Contribution Guide]]**
 
