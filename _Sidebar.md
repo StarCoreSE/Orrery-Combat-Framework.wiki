@@ -2,9 +2,10 @@
 * **[[Home]]**
 * **[[FAQ]]**
 
-## **Module Info**
-* **[[Heart Module]]**
-* **[[Modular Blocks Module]]**
+## **Mod Info**
+* **[[Heart Mod]]**
+* **[[Demo Mod]]**
+* **[[Modular Blocks Framework Mod]]**
 
 ## **Modding**
 * **[[Quick Overview]]**
