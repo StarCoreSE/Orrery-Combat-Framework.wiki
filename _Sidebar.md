@@ -7,7 +7,7 @@
 * **[[Demo Mod]]**
 * **[[Modular Blocks Framework Mod]]**
 
-## **Modding**
+## **Creation/Modding/HOW DO I MAKE A GUN**
 * **[[Quick Overview]]**
 * **[[Fixed Weapon From Scratch]]**
 
