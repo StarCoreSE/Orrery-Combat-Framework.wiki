@@ -1,6 +1,5 @@
 # **Main**
 * **[[Home]]**
-* **[[New Player Quickstart]]**
 * **[[FAQ]]**
 
 ## **Setup**
