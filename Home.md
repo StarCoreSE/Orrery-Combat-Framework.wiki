@@ -11,6 +11,7 @@ Current Features:
 - WeaponCore model compatability
 - Script-on-a-bullet system
 - Programmable Block API
+- Arbitrary resource counters (Heat, Durability, Fingerless Gloves)
 
 
 Future features
