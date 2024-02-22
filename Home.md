@@ -2,7 +2,7 @@
     <img src="https://github.com/StarCoreSE/Orrery-Combat-Framework/assets/51190031/1c0159fd-1b07-405b-8231-5998cdf66219">
 
 
-Orrery Combat Framework, or OCF, is a completely open-source definition-based mod for Space Engineers that allows users to create their own weapons.
+Orrery(or·​rery) Combat Framework, or OCF, is a completely open-source definition-based mod for Space Engineers that allows users to create their own weapons, and modders to create their own addons
 
 Current Features:
 - Conveyor Sorter-based weapons
@@ -11,7 +11,8 @@ Current Features:
 - WeaponCore model compatability
 - Script-on-a-bullet system
 - Programmable Block API
-- Arbitrary resource counters (Heat, Durability, Fingerless Gloves)
+- Arbitrary Resource Counters (Heat, Durability, Fingerless Gloves)
+- PID Missile Guidance
 
 
 Future features
