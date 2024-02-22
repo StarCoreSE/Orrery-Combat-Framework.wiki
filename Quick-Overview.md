@@ -1,3 +1,7 @@
+## 
+
+
+
 ## Prerequisites
   - Basic knowledge of Space Engineers mod filestructure
   - [Visual Studio 2022 Community Edition](https://visualstudio.microsoft.com/vs/community/)
@@ -8,4 +12,4 @@
     - This is for if you want to create your own weapon models. You won't need it if you already have some, or want to use the demo models.
 
 
-## File Structure
+## Addon File Structure
