@@ -5,7 +5,7 @@
     - premade solution files will be provided for you to let you skip adding space engineers' .dlls
 - [Blender](https://www.blender.org/thanks/) 4.0.2+ (latest version as of 2/21/2024)
   - [Space Engineers Utilities](https://semref.atlassian.net/wiki/spaces/tutorials/pages/131411/SEUT+Installation+Guide)
-    - This is for if you want to create your own weapon models. You won't need it if you already have some.
+    - This is for if you want to create your own weapon models. You won't need it if you already have some, or want to use the demo models.
 
 
 ## File Structure
