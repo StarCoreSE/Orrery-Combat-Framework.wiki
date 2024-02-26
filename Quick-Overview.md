@@ -1,5 +1,7 @@
 ## Basic Idea
-
+A fixed weapon consists of:
+1. a Sorter CubeBlock.sbc
+   - No WeaponDefinition.sbc, Ammodefinitions.sbc are required, except for cases in which you want certain stuff added to the assembler menu's "ammo" tab.
 
 
 ## Prerequisites
@@ -25,3 +27,9 @@ Mod Folder
     │           └── HeartDefinitions.cs
     └── [SBC files]
 ```
+
+Note: everything except for HeartDefinitions.cs is loosely named - meaning they can be named whatever you want, for organizations sake.
+
+
+
+### Updating You Addon
