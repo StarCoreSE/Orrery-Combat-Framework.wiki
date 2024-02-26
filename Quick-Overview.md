@@ -32,4 +32,4 @@ Note: everything except for HeartDefinitions.cs is loosely named - meaning they 
 
 
 
-### Updating You Addon
+### Updating Your Addon
