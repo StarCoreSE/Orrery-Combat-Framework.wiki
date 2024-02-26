@@ -6,8 +6,6 @@ Orrery Combat Framework's Heart Mod provides basic functionality for all other O
 The Heart Mod is intentionally kept barebones to limit unnecessary bloat.
 
 # Heart Mod - Features
-
-Its primary functions are:
 - [Definition Handling](#definition-handling)
 - [Weapon Management](#weapon-management)
 - [Projectile Management](#projectile-management)
