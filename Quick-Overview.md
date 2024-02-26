@@ -1,8 +1,13 @@
 ## Basic Idea
-A fixed weapon consists of:
-1. a Sorter CubeBlock.sbc
-   - No WeaponDefinition.sbc, Ammodefinitions.sbc are required, except for cases in which you want certain stuff added to the assembler menu's "ammo" tab.
-
+A weapon consists of:
+1. a Sorter `CubeBlock.sbc`
+   - No vanilla WeaponDefinition.sbc or Ammodefinitions.sbc are required, except for cases in which you want certain stuff added to the assembler menu's "ammo" tab.
+2. An `ExampleWeapon.cs` in the Data/Scripts folder
+   - Contains the properties of your weapon
+   - This can be named whatever, the important part is the layout of the definitions inside the file. 
+3. An `ExampleAmmo.cs` in the Data/Scripts folder
+   - Contains the properties of your ammo
+   - This can be named whatever, the important part is the layout of the definitions inside the file. 
 
 ## Prerequisites
 1. Basic knowledge of Space Engineers mod file structure
@@ -20,7 +25,7 @@ A fixed weapon consists of:
 Mod Folder
 └── Data
     ├── Scripts/OrreryFrameworkDemo
-    │           ├── Communications
+    │           ├── Communication
     │           │   └──[misc files that talk to the HeartMod]        
     │           ├── ExampleAmmos.cs
     │           ├── ExampleWeapon.cs
@@ -33,3 +38,6 @@ Note: everything except for HeartDefinitions.cs is loosely named - meaning they 
 
 
 ### Updating Your Addon
+In the event the HeartMod updates to add new features, your addon will be unaffected unless you grab a new `Communication` folder from the Demo Mod and replace the one in your addon with it. You will then need to add new entries to your respective Ammo.cs and Weapon.cs to make use of new features.
+
+In the unlikely event of an addon-breaking deletion or renaming of a definition entry, Visual Studio will tell you what changed once you add the new Communication folder. We want to avoid this as much as possible because it's a pain for modders.
