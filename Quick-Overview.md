@@ -8,6 +8,9 @@ A weapon consists of:
 3. An `ExampleAmmo.cs` in the Data/Scripts folder
    - Contains the properties of your ammo
    - This can be named whatever, the important part is the layout of the definitions inside the file. 
+4. An entry in `HeartDefinitions.sbc` to "activate" your weapon and ammo definitions
+![image](https://github.com/StarCoreSE/Orrery-Combat-Framework/assets/51190031/849afb9b-b90a-4295-85c7-d768ce19109b)
+
 
 ## Prerequisites
 1. Basic knowledge of Space Engineers mod file structure
