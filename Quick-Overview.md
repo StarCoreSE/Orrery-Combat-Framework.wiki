@@ -37,7 +37,7 @@ Note: everything except for HeartDefinitions.cs is loosely named - meaning they 
 
 
 
-### Updating Your Addon
+## Updating Your Addon
 In the event the HeartMod updates to add new features, your addon will be unaffected unless you grab a new `Communication` folder from the Demo Mod and replace the one in your addon with it. You will then need to add new entries to your respective Ammo.cs and Weapon.cs to make use of new features.
 
 In the unlikely event of an addon-breaking deletion or renaming of a definition entry, Visual Studio will tell you what changed once you add the new Communication folder. We want to avoid this as much as possible because it's a pain for modders.
