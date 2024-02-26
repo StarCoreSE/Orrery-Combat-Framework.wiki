@@ -14,3 +14,14 @@
 
 
 ## Addon File Structure
+```
+Mod Folder
+└── Data
+    ├── Scripts/OrreryFrameworkDemo
+    │           ├── Communications
+    │           │   └──[misc files that talk to the HeartMod]        
+    │           ├── ExampleAmmos.cs
+    │           ├── ExampleWeapon.cs
+    │           └── HeartDefinitions.cs
+    └── [SBC files]
+```
