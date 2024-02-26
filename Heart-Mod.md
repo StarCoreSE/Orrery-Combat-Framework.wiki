@@ -8,11 +8,11 @@ The Heart Mod is intentionally kept barebones to limit unnecessary bloat.
 # Heart Mod - Features
 
 Its primary functions are:
-- Definition Handling
-- Weapon Management
-- Projectile Management
-- Networking
-- API Structure
+- [Definition Handling](#definition-handling)
+- [Weapon Management](#weapon-management)
+- [Projectile Management](#projectile-management)
+- [Networking](#networking)
+- [Mod API Structure](#api-structure)
 
 ## Definition Handling
 TODO
