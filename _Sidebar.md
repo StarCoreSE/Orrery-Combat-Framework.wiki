@@ -15,6 +15,7 @@
 
 ## **Contributing**
 * **[[Contribution Guide]]**
+* **[[Class-By-Class Code Breakdown]]**
 
 ## **Other Links**
 * **[Discord](https://www.discord.gg/starcore)**
