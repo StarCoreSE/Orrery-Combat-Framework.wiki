@@ -203,10 +203,96 @@ The `ProjectileNetwork` class handles the network synchronization of projectiles
 - `QueueSync_PP()`, `QueueSync_FireEvent()`: Queues projectile updates for synchronization.
 - `Recieve_PP()`, `Recieve_FireEvent()`: Receives and processes projectile updates from the network.
 
-# n_SerializableProjectileInfos Class
+# Class: n_SerializableProjectileInfos
 
-The `n_SerializableProjectileInfos` class is a serializable class used to transfer projectile information over the network. It contains arrays of projectile properties such as position, direction, definition ID, firer entity ID, target entity ID, and age.
+## Description:
+This class handles the serialization and deserialization of projectile information for networking purposes within the space engineers mod weapon framework.
 
-# n_SerializableFireEvents Class
+## Methods:
 
-The `n_SerializableFireEvents` class is a serializable class used to transfer fire events over the network. It contains arrays of firer entity IDs, projectile IDs, directions, and target entity IDs.
+### Constructor:
+- `public n_SerializableProjectileInfos(uint[] uniqueProjectileId, Vector3[] positionRelativeToPlayer, Vector3[] direction, int[] definitionId, long[] firerEntityId = null, long?[] targetEntityId = null, uint[] projectileAge = null)`
+  - Initializes a new instance of the `n_SerializableProjectileInfos` class.
+  - Parameters:
+    - `uniqueProjectileId`: Array of unique projectile IDs.
+    - `positionRelativeToPlayer`: Array of positions relative to the player.
+    - `direction`: Array of projectile directions.
+    - `definitionId`: Array of projectile definition IDs.
+    - `firerEntityId`: Optional array of firer entity IDs.
+    - `targetEntityId`: Optional array of target entity IDs.
+    - `projectileAge`: Optional array of projectile ages.
+
+### PlayerRelativePosition Method:
+- `public Vector3[] PlayerRelativePosition()`
+  - Returns an array of player-relative positions.
+
+- `public Vector3 PlayerRelativePosition(int index)`
+  - Returns the player-relative position at the specified index.
+
+### Direction Method:
+- `public Vector3[] Direction()`
+  - Returns an array of projectile directions.
+
+- `public Vector3 Direction(int index)`
+  - Returns the projectile direction at the specified index.
+
+### ToProjectile Method:
+- `public Projectile ToProjectile(int index)`
+  - Converts serialized data to a `Projectile` object.
+  - Parameters:
+    - `index`: Index of the projectile.
+  - Returns:
+    - A `Projectile` object.
+
+### Received Method:
+- `public override void Received(ulong SenderSteamId)`
+  - Handles the reception of serialized projectile information.
+
+## Properties:
+
+- `public uint[] UniqueProjectileId`: Gets or sets the unique projectile IDs.
+- `public int[] DefinitionId`: Gets or sets the projectile definition IDs.
+- `public int MillisecondsFromMidnight`: Gets or sets the milliseconds from midnight.
+- `public long[] FirerEntityId`: Gets or sets the firer entity IDs.
+- `public long?[] TargetEntityId`: Gets or sets the target entity IDs.
+- `public uint[] ProjectileAge`: Gets or sets the projectile ages.
+
+---
+
+# Class: n_SerializableFireEvents
+
+## Description:
+This class handles the serialization and deserialization of fire events for projectiles within the space engineers mod weapon framework.
+
+## Methods:
+
+### Constructor:
+- `public n_SerializableFireEvents(List<Projectile> projectiles)`
+  - Initializes a new instance of the `n_SerializableFireEvents` class.
+  - Parameters:
+    - `projectiles`: List of projectiles.
+
+### Direction Method:
+- `public Vector3[] Direction()`
+  - Returns an array of projectile directions.
+
+- `public Vector3 Direction(int index)`
+  - Returns the projectile direction at the specified index.
+
+### ToProjectile Method:
+- `public Projectile ToProjectile(int index)`
+  - Converts serialized data to a `Projectile` object.
+  - Parameters:
+    - `index`: Index of the projectile.
+  - Returns:
+    - A `Projectile` object.
+
+### Received Method:
+- `public override void Received(ulong SenderSteamId)`
+  - Handles the reception of serialized fire events.
+
+## Properties:
+
+- `public long[] FirerEntityId`: Gets or sets the firer entity IDs.
+- `public uint[] UniqueProjectileId`: Gets or sets the unique projectile IDs.
+- `public int MillisecondsFromMidnight`: Gets or sets the milliseconds from midnight.
