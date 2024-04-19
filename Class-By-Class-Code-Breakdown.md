@@ -202,97 +202,112 @@ The `ProjectileNetwork` class handles the network synchronization of projectiles
 
 - `QueueSync_PP()`, `QueueSync_FireEvent()`: Queues projectile updates for synchronization.
 - `Recieve_PP()`, `Recieve_FireEvent()`: Receives and processes projectile updates from the network.
-
 # Class: n_SerializableProjectileInfos
 
 ## Description:
-This class handles the serialization and deserialization of projectile information for networking purposes within the space engineers mod weapon framework.
-
-## Methods:
+Handles serialization and deserialization of projectile information for networking.
 
 ### Constructor:
-- `public n_SerializableProjectileInfos(uint[] uniqueProjectileId, Vector3[] positionRelativeToPlayer, Vector3[] direction, int[] definitionId, long[] firerEntityId = null, long?[] targetEntityId = null, uint[] projectileAge = null)`
-  - Initializes a new instance of the `n_SerializableProjectileInfos` class.
-  - Parameters:
-    - `uniqueProjectileId`: Array of unique projectile IDs.
-    - `positionRelativeToPlayer`: Array of positions relative to the player.
-    - `direction`: Array of projectile directions.
-    - `definitionId`: Array of projectile definition IDs.
-    - `firerEntityId`: Optional array of firer entity IDs.
-    - `targetEntityId`: Optional array of target entity IDs.
-    - `projectileAge`: Optional array of projectile ages.
+- `public n_SerializableProjectileInfos(uint[], Vector3[], Vector3[], int[], long[] = null, long?[] = null, uint[] = null)`
+  - Initializes a new instance.
 
-### PlayerRelativePosition Method:
+### Methods:
 - `public Vector3[] PlayerRelativePosition()`
-  - Returns an array of player-relative positions.
-
-- `public Vector3 PlayerRelativePosition(int index)`
-  - Returns the player-relative position at the specified index.
-
-### Direction Method:
+  - Returns array of player-relative positions.
+- `public Vector3 PlayerRelativePosition(int)`
+  - Returns player-relative position at index.
 - `public Vector3[] Direction()`
-  - Returns an array of projectile directions.
+  - Returns array of projectile directions.
+- `public Vector3 Direction(int)`
+  - Returns projectile direction at index.
+- `public Projectile ToProjectile(int)`
+  - Converts to Projectile object.
+- `public override void Received(ulong)`
+  - Handles received data.
 
-- `public Vector3 Direction(int index)`
-  - Returns the projectile direction at the specified index.
-
-### ToProjectile Method:
-- `public Projectile ToProjectile(int index)`
-  - Converts serialized data to a `Projectile` object.
-  - Parameters:
-    - `index`: Index of the projectile.
-  - Returns:
-    - A `Projectile` object.
-
-### Received Method:
-- `public override void Received(ulong SenderSteamId)`
-  - Handles the reception of serialized projectile information.
-
-## Properties:
-
-- `public uint[] UniqueProjectileId`: Gets or sets the unique projectile IDs.
-- `public int[] DefinitionId`: Gets or sets the projectile definition IDs.
-- `public int MillisecondsFromMidnight`: Gets or sets the milliseconds from midnight.
-- `public long[] FirerEntityId`: Gets or sets the firer entity IDs.
-- `public long?[] TargetEntityId`: Gets or sets the target entity IDs.
-- `public uint[] ProjectileAge`: Gets or sets the projectile ages.
+### Properties:
+- `public uint[] UniqueProjectileId`
+- `public int[] DefinitionId`
+- `public int MillisecondsFromMidnight`
+- `public long[] FirerEntityId`
+- `public long?[] TargetEntityId`
+- `public uint[] ProjectileAge`
 
 ---
 
 # Class: n_SerializableFireEvents
 
 ## Description:
-This class handles the serialization and deserialization of fire events for projectiles within the space engineers mod weapon framework.
-
-## Methods:
+Handles serialization and deserialization of fire events for projectiles.
 
 ### Constructor:
-- `public n_SerializableFireEvents(List<Projectile> projectiles)`
-  - Initializes a new instance of the `n_SerializableFireEvents` class.
-  - Parameters:
-    - `projectiles`: List of projectiles.
+- `public n_SerializableFireEvents(List<Projectile>)`
+  - Initializes a new instance.
 
-### Direction Method:
+### Methods:
 - `public Vector3[] Direction()`
-  - Returns an array of projectile directions.
+  - Returns array of projectile directions.
+- `public Vector3 Direction(int)`
+  - Returns projectile direction at index.
+- `public Projectile ToProjectile(int)`
+  - Converts to Projectile object.
+- `public override void Received(ulong)`
+  - Handles received data.
 
-- `public Vector3 Direction(int index)`
-  - Returns the projectile direction at the specified index.
+### Properties:
+- `public long[] FirerEntityId`
+- `public uint[] UniqueProjectileId`
+- `public int MillisecondsFromMidnight`
 
-### ToProjectile Method:
-- `public Projectile ToProjectile(int index)`
-  - Converts serialized data to a `Projectile` object.
-  - Parameters:
-    - `index`: Index of the projectile.
-  - Returns:
-    - A `Projectile` object.
+# Class: ProjectileNetwork
 
-### Received Method:
-- `public override void Received(ulong SenderSteamId)`
-  - Handles the reception of serialized fire events.
+## Description:
+Manages synchronization of projectiles and fire events among players.
 
-## Properties:
+### Methods:
+- `public void QueueSync_PP(Projectile, int = 0)`
+  - Queues projectile synchronization for all players.
+- `public void QueueSync_PP(IMyPlayer, Projectile, int = 0)`
+  - Queues projectile synchronization for a specific player.
+- `public void QueueSync_FireEvent(Projectile)`
+  - Queues fire event synchronization for all players.
+- `public void QueueSync_FireEvent(IMyPlayer, Projectile)`
+  - Queues fire event synchronization for a specific player.
+- `public void Update1()`
+  - Updates projectile synchronization.
+- `public void Init()`
+  - Initializes the projectile network.
+- `public void Close()`
+  - Closes the projectile network.
 
-- `public long[] FirerEntityId`: Gets or sets the firer entity IDs.
-- `public uint[] UniqueProjectileId`: Gets or sets the unique projectile IDs.
-- `public int MillisecondsFromMidnight`: Gets or sets the milliseconds from midnight.
+---
+
+# Class: n_ProjectileArray
+
+## Description:
+Handles serialization and deserialization of projectile arrays.
+
+### Constructor:
+- `public n_ProjectileArray(List<n_SerializableProjectile>)`
+  - Initializes a new instance with a list of projectiles.
+- `public n_ProjectileArray(n_SerializableProjectile[])`
+  - Initializes a new instance with an array of projectiles.
+
+### Methods:
+- `public override void Received(ulong)`
+  - Handles received data.
+
+---
+
+# Class: n_ProjectileRequest
+
+## Description:
+Handles requests for specific projectiles.
+
+### Constructor:
+- `public n_ProjectileRequest(uint)`
+  - Initializes a new instance with a projectile ID.
+
+### Methods:
+- `public override void Received(ulong)`
+  - Handles received data.
