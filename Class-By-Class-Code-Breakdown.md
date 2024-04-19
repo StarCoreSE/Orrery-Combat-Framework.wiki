@@ -311,3 +311,337 @@ Handles requests for specific projectiles.
 ### Methods:
 - `public override void Received(ulong)`
   - Handles received data.
+
+## n_SerializableProjectile Class
+
+- **Fields:**
+  - `IsActive`: Nullable boolean, defaults to true.
+  - `Id`: Unsigned integer.
+  - `TimestampFromMidnight`: Unsigned integer.
+  - `DefinitionId`: Nullable integer.
+  - `Position`: Nullable Vector3D.
+  - `Direction`: Nullable Vector3.
+  - `InheritedVelocity`: Nullable Vector3.
+  - `Velocity`: Nullable float.
+  - `Firer`: Nullable long.
+  
+- **Methods:**
+  - `Received(ulong SenderSteamId)`: Overrides base method. If not server, updates projectile sync.
+
+## ProjectileDefinitionBase Class
+
+- **Fields:**
+  - `Name`: String, defaults to empty.
+  - `Ungrouped`: Ungrouped struct.
+  - `Damage`: Damage struct.
+  - `PhysicalProjectile`: PhysicalProjectile struct.
+  - `Visual`: Visual struct.
+  - `Audio`: Audio struct.
+  - `Guidance`: Array of Guidance, initialized to empty array.
+  - `Networking`: Networking struct.
+  - `LiveMethods`: LiveMethods instance.
+
+## Ungrouped Struct
+
+- **Fields:**
+  - `ReloadPowerUsage`: Float.
+  - `Recoil`: Integer.
+  - `Impulse`: Integer.
+  - `ShotsPerMagazine`: Integer.
+  - `MagazineItemToConsume`: String.
+  - `SyncPriority`: Unsigned short.
+
+## Networking Struct
+
+- **Fields:**
+  - `NetworkingMode`: NetworkingModeEnum.
+  - `DoConstantSync`: Boolean.
+  - `NetworkPriority`: Unsigned short.
+  
+## Damage Struct
+
+- **Fields:**
+  - Various float and integer fields for damage calculation.
+
+## PhysicalProjectile Struct
+
+- **Fields:**
+  - Various float fields related to physical properties of the projectile.
+
+## Visual Struct
+
+- **Fields:**
+  - Various fields related to visual representation of the projectile.
+
+## Audio Struct
+
+- **Fields:**
+  - Various fields related to audio representation of the projectile.
+
+## Guidance Struct
+
+- **Fields:**
+  - Various fields related to guidance mechanisms of the projectile.
+
+## LiveMethods Class
+
+- **Fields:**
+  - `OnSpawn`: Action.
+  - `OnImpact`: Action.
+  - `OnEndOfLife`: Action.
+
+## Definition_PID Struct
+
+- **Fields:**
+  - Various fields related to PID control.
+
+
+## WeaponResourceSystem Class
+
+- **Fields:**
+  - `_weaponDefinition`: WeaponDefinitionBase instance.
+  - `_weaponLogic`: SorterWeaponLogic instance.
+  - `_resources`: Dictionary<string, float>.
+  
+- **Constructor:**
+  - `WeaponResourceSystem(WeaponDefinitionBase weaponDefinition, SorterWeaponLogic weaponLogic)`: Initializes the resource system.
+
+- **Methods:**
+  - `CanShoot()`: Returns true if resources are sufficient to shoot.
+  - `ConsumeResources()`: Consumes resources based on the weapon definition.
+  - `RegenerateResources(float deltaTime)`: Regenerates resources over time.
+  - `Update(float deltaTime)`: Updates resource system.
+  - `Unload()`: Unloads resources.
+  
+- **Private Methods:**
+  - `ShowResourceStatus()`: Displays resource status.
+  - `ShowNotification(string message, int duration)`: Displays notification.
+
+
+## GridBasedIndicator_Base Class
+
+- **Fields:**
+  - `controlledGrid`: IMyCubeGrid.
+  - `Visible`: Boolean, defaults to true.
+
+- **Methods:**
+  - `UpdateAfterSimulation()`: Overrides base method. Updates visibility based on current screen.
+  - `PerWeaponUpdate(SorterWeaponLogic weapon)`: Abstract method for per-weapon updates.
+
+## ResourceIndicator Class
+
+- **Fields:**
+  - `_hasInitedHud`: Boolean.
+  - `_window`: ResourceStatusWindow.
+
+- **Methods:**
+  - `UpdateAfterSimulation()`: Overrides base method. Updates resource information.
+  - `InitHud()`: Initializes HUD.
+  - `GetResourceCount()`: Gets resource count.
+
+## TurretBarrelIndicator Class
+
+- **Constants:**
+  - `MaxVisibleIndicators`: Integer.
+
+- **Fields:**
+  - `FixedMaterial`: MyStringId.
+  - `FixedColor`: Vector4.
+  - `TurretMaterial`: MyStringId.
+  - `TurretColor`: Vector4.
+  - `viewDist`: Float.
+  - `numVisible`: Integer.
+
+- **Methods:**
+  - `LoadData()`: Loads data.
+  - `UpdateAfterSimulation()`: Overrides base method. Updates number of visible indicators.
+  - `PerWeaponUpdate(SorterWeaponLogic weapon)`: Overrides abstract method.
+
+## ReloadIndicator Class
+
+- **Fields:**
+  - `HasInitedHud`: Boolean.
+  - `Window`: ReloadWindow.
+
+- **Methods:**
+  - `Init(MyObjectBuilder_SessionComponent sessionComponent)`: Overrides base method. Initializes HUD.
+  - `Draw()`: Overrides base method. Draws reload indicators.
+  - `PerWeaponUpdate(SorterWeaponLogic weapon)`: Overrides abstract method.
+
+## ReloadWindow Class
+
+- **Fields:**
+  - `debugInfo`: Label.
+  - `debugInfo2`: Label.
+  - `weaponStatus`: ListBox<uint>.
+
+- **Methods:**
+  - `UpdateDebugText(int numProjectiles, int numWeapons, int networkLoad)`: Updates debug text.
+  - `UpdateWeaponText(SorterWeaponLogic weapon)`: Updates weapon text.
+  - `GetEntry(uint id)`: Gets entry from weapon status.
+  - `UpdateWeaponText(List<SorterWeaponLogic> weapons)`: Updates weapon text for list of weapons.
+  - `ClearWeaponText()`: Clears weapon text.
+
+## CommandHandler Class
+
+- **Fields:**
+  - `commands`: Dictionary<string, Command>.
+
+- **Methods:**
+  - `ShowHelp()`: Shows command help.
+  - `FillGridWeapons()`: Fills magazines on the current grid.
+  - `ReloadGridWeapons()`: Forces reload of weapons on the current grid.
+  - `Init()`: Initializes command handler.
+  - `Command_MessageEnteredSender(ulong sender, string messageText, ref bool sendToOthers)`: Handles chat commands.
+  - `Close()`: Closes command handler.
+  - `AddCommand(string command, string helpText, Action<string[]> action, string modName = "HeartMod")`: Adds a command.
+
+## GlobalEffects Class
+
+- **Constants:**
+  - `TickRate`: Float.
+
+- **Fields:**
+  - `TrailFade`: List of LineFade.
+
+- **Methods:**
+  - `AddLine(Vector3D start, Vector3D end, float fadeTime, float width, Vector4 color, MyStringId texture)`: Adds a line to fade.
+  - `UpdateTrailFade(float delta)`: Updates trail fade.
+
+
+## ResourceStatusWindow Class
+
+- **Fields:**
+  - `_resourceInfo`: Label.
+
+- **Methods:**
+  - `ResourceStatusWindow(HudParentBase parent)`: Constructor.
+  - `UpdateResourceInfo(string infoText)`: Updates resource information.
+
+## LineFade Class
+
+- **Fields:**
+  - `Start`: Vector3D.
+  - `End`: Vector3D.
+  - `RemainingTime`: Float.
+  - `FadeTime`: Float.
+  - `Length`: Double.
+  - `Color`: Vector4.
+  - `Width`: Float.
+  - `Texture`: MyStringId.
+
+- **Methods:**
+  - `LineFade(Vector3D start, Vector3D end, float fadeTime, float width, Vector4 color, MyStringId texture)`: Constructor.
+
+
+GuiBlockCategoryHelper Class
+
+This class assists in managing GUI block categories. It provides functionality to create and add blocks to a category.
+
+    Fields:
+        category: Stores the GUI block category definition.
+
+    Methods:
+        GuiBlockCategoryHelper(string Name, string Id): Constructor method to create a new GUI block category definition.
+        AddBlock(string subtypeId): Adds a block to the GUI block category.
+
+PID Class
+
+This class implements a Proportional-Integral-Derivative (PID) controller for single-variable systems.
+
+    Fields:
+        kIntegral: Proportional constant.
+        kDerivative: Integral constant.
+        kProportional: Derivative constant.
+        p_error: Previous error value.
+        p_integral: Integral of error values.
+
+    Methods:
+        PID(): Default constructor.
+        PID(double kProportional, double kIntegral, double kDerivative): Constructor with PID constants.
+        Tick(double current, double desired, double bias, double delta): Computes the control signal for the PID controller.
+
+VectorPID Class
+
+This class extends PID control to vector systems, providing control for each component separately.
+
+    Fields:
+        x, y, z: PID controllers for each component.
+
+    Methods:
+        VectorPID(double kProportional, double kIntegral, double kDerivative): Constructor with PID constants.
+        Tick(Vector3D current, Vector3D desired, Vector3D bias, double delta): Computes the control signal for each component of the vector system.
+
+PriorityQueue Class
+
+This class implements a priority queue data structure using a sorted dictionary.
+
+    Fields:
+        dictionary: Sorted dictionary to store elements based on priority.
+        selector: Function to extract priority from elements.
+
+    Methods:
+        PriorityQueue(Func<TElement, TKey> selector): Constructor with a selector function.
+        Enqueue(TElement item): Adds an element to the priority queue.
+        Dequeue(): Removes and returns the element with the highest priority.
+
+SubpartManager Class
+
+This class manages subparts of entities, providing methods to retrieve and manipulate them.
+
+    Fields:
+        CachedSubparts: Dictionary to cache subparts of entities.
+
+    Methods:
+        GetSubpart(IMyEntity entity, string name): Retrieves a subpart by name for a given entity.
+        RecursiveGetSubpart(IMyEntity entity, string name): Retrieves a subpart recursively by name for a given entity.
+        GetAllSubparts(IMyEntity entity): Retrieves all subpart names for a given entity.
+        LocalRotateSubpart(MyEntitySubpart subpart, Matrix matrix): Rotates a subpart locally.
+        LocalRotateSubpartAbs(MyEntitySubpart subpart, Matrix matrix): Rotates a subpart absolutely.
+
+TargetingHelper Class
+
+This static class provides helper methods for targeting, including interception point calculations.
+
+    Methods:
+        InterceptionPoint(Vector3D startPos, Vector3D startVel, Projectile target, int projectileDef): Calculates the interception point between a projectile and a moving target.
+        InterceptionPoint(Vector3D startPos, Vector3D startVel, IMyEntity target, int projectileDef): Calculates the interception point between a projectile and a stationary target.
+        InterceptionPoint(Vector3D startPos, Vector3D startVel, Vector3D targetPos, Vector3D targetVel, float projectileSpeed): Calculates the interception point between a projectile and a moving target.
+        TimeOfInterception(Vector3 relativePosition, Vector3 relativeVelocity, float projectileSpeed): Calculates the time until interception between a projectile and a moving target.
+
+
+Class: SorterTurretLogic
+Description:
+
+    This class represents the logic for a turret controlled by a conveyor sorter.
+    It handles aiming, shooting, and target acquisition for the turret.
+
+Properties:
+
+    Azimuth: Current azimuth angle of the turret.
+    Elevation: Current elevation angle of the turret.
+    DesiredAzimuth: Desired azimuth angle of the turret.
+    DesiredElevation: Desired elevation angle of the turret.
+    IsTargetAligned: Indicates whether the turret is aligned with its target.
+    IsTargetInRange: Indicates whether the target is within range of the turret.
+    AimPoint: The point in 3D space that the turret is aiming at.
+    TargetAge: The age of the current target.
+    TargetEntity: The entity that the turret is targeting.
+    TargetProjectile: The projectile that the turret is targeting.
+
+Methods:
+
+    UpdateAfterSimulation(): Updates the targeting and shooting logic after the simulation.
+    TryShoot(): Attempts to shoot if conditions are met.
+    CalcMuzzleMatrix(int id, bool local = false): Calculates the muzzle matrix for the specified muzzle ID.
+    UpdateAzimuthElevation(Vector3D aimpoint): Updates the turret's azimuth and elevation angles based on the aim point.
+    UpdateTurretSubparts(float delta): Updates the rotation of turret subparts based on the desired azimuth and elevation.
+    SetFacing(float azimuth, float elevation): Sets the desired azimuth and elevation angles of the turret.
+    IncreaseAIRange(): Increases the AI range of the turret.
+    DecreaseAIRange(): Decreases the AI range of the turret.
+    LoadDefaultSettings(): Loads default settings for the turret.
+    LoadSettings(): Loads settings for the turret from storage.
+    ShouldConsiderTarget(IMyCubeGrid targetGrid): Checks if the turret should consider targeting the specified cube grid.
+    ShouldConsiderTarget(IMyCharacter targetCharacter): Checks if the turret should consider targeting the specified character.
+    ShouldConsiderTarget(Projectile targetProjectile): Checks if the turret should consider targeting the specified projectile.
+    ShouldConsiderTarget(MyRelationsBetweenPlayerAndBlock relations): Checks if the turret should consider targeting based on player-block relations.
